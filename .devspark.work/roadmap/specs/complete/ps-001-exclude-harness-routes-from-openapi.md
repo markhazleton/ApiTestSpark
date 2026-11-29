@@ -1,11 +1,11 @@
 ---
 id: ps-001
 title: Harness routes hidden from the host's OpenAPI document
-status: proposed
+status: complete
 order: 10
 depends_on: []
 blockers: []
-delivery: []
+delivery: ["PR #29", "merge 354a156"]
 ---
 
 # ps-001: Harness routes hidden from the host's OpenAPI document
