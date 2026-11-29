@@ -145,4 +145,5 @@ nupkg/
 # Claude Code harness state (per-session and per-developer; never commit)
 .claude/scheduled_tasks.lock
 .claude/settings.local.json
-.bold/.backup/
+.devspark.work/*/commands/
+.documentation/*/commands/

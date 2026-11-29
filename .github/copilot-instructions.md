@@ -1,9 +1,9 @@
 # API Test Spark — AI Coding Agent Instructions
 
-> **Engineering rules live in the backbone.**
+> **Engineering rules live in the constitution.**
 > All MUST/MUST-NOT constraints, quality gates, and architectural principles are defined in
-> `bold-docs/backbone.md`. This file covers quick-reference patterns and
-> project-specific context for AI code generation. Do not duplicate backbone content here.
+> `.knowledge/governance/constitution.md`. This file covers quick-reference patterns and
+> project-specific context for AI code generation. Do not duplicate constitution content here.
 
 ## Project Structure
 
@@ -13,9 +13,9 @@
 | .NET NuGet library | `/ApiTestSpark/` |
 | .NET integration tests | `/ApiTestSpark.Tests/` |
 | Demo / promo site | `/SampleApi/` |
-| In-flight features | `/bold-docs/features/{id}/` |
-| Backbone (rules) | `/bold-docs/backbone.md` |
-| Bold framework | `/.bold/` |
+| In-flight work | `/.devspark.work/` |
+| Constitution (rules) | `/.knowledge/governance/constitution.md` |
+| DevSpark framework | `/.devspark/` (synced, do not hand-edit) |
 | Build scripts | `/scripts/build/`, `/scripts/lint/` |
 
 ## Development Commands

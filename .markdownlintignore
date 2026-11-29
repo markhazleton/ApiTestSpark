@@ -1,6 +1,6 @@
 
-# Bold framework files — boilerplate, not project docs
-.bold/**
+# DevSpark framework files — boilerplate, not project docs
+.devspark/**
 .archive/**
 node_modules/**
 build/**
