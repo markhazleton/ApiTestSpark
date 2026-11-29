@@ -308,7 +308,7 @@ public static class ApiTestSparkExtensions
                 options.OpenApiUrl, options.AuthScheme);
 
             return Results.Json(response, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
-        });
+        }).ExcludeFromDescription();
 
         // Remote spec proxy — fetch remote OpenAPI document server-side to avoid CORS
         app.MapGet(RemoteSpecPath, async (HttpContext ctx) =>
@@ -394,7 +394,7 @@ public static class ApiTestSparkExtensions
 
                 return Results.Content(body, "application/json");
             }
-        });
+        }).ExcludeFromDescription();
 
         // Remote call proxy — server-configured profiles avoid browser CORS restrictions.
         app.MapMethods(RemoteCallPath, ["GET", "POST", "PUT", "PATCH", "DELETE"], async (HttpContext ctx) =>
@@ -473,7 +473,7 @@ public static class ApiTestSparkExtensions
             }
 
             return Results.Empty;
-        });
+        }).ExcludeFromDescription();
 
         // SPA middleware — serve index.html fallback and set security headers
         app.Use(async (ctx, next) =>
