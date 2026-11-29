@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Log forging in SPA fallback debug log** — CR/LF characters are stripped from the request path before it is written to the verbose log (CodeQL `cs/log-forging`).
+- **CI workflow token scope** — `ci.yml` now declares `permissions: contents: read` (CodeQL `actions/missing-workflow-permissions`).
+- **Pinned release action** — `softprops/action-gh-release` in `publish-nuget.yml` is pinned to a commit SHA instead of the `v2` tag (CodeQL `actions/unpinned-tag`).
+
 ## [v2.1.0] - 2026-09-23
 
 Package and security maintenance release. No public API changes to the `ApiTestSpark` package; `PublicAPI.Unshipped.txt` is empty.

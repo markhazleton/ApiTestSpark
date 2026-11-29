@@ -518,7 +518,7 @@ public static class ApiTestSparkExtensions
                 var spaLogger = app.Services.GetRequiredService<ILogger<ApiTestSparkMiddleware>>();
                 spaLogger.LogDebug(
                     "ApiTestSpark: SPA fallback {RequestPath} -> index.html",
-                    ctx.Request.Path);
+                    ctx.Request.Path.Value?.Replace("\r", string.Empty).Replace("\n", string.Empty));
             }
 
             ctx.Response.Headers["Cache-Control"] = "no-cache";
