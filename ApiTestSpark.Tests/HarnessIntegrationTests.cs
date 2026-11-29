@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Text.Json;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using ApiTestSpark;
@@ -1189,6 +1190,43 @@ public class HarnessIntegrationTests
             "/api-test-spark/remote-call?profileId=orders&path=https%3A%2F%2Fevil.example.test%2Fsteal");
 
         Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [TestMethod]
+    [DataRow("Development")]
+    [DataRow("Production")]
+    public async Task OpenApiDocument_ContainsNoHarnessPaths(string environment)
+    {
+        var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+        {
+            EnvironmentName = environment,
+        });
+        builder.WebHost.UseTestServer();
+        builder.Services.AddOpenApi();
+        var app = builder.Build();
+        app.MapOpenApi();
+        app.MapGet("/products", () => "ok");
+        app.MapApiTestSpark(o =>
+        {
+            o.EnableRemoteCallProxy = true;
+            o.RemoteApiProfiles.Add(new RemoteApiProfile
+            {
+                Id = "orders",
+                RemoteBaseUrl = "https://orders.example.test",
+            });
+        });
+        await app.StartAsync();
+        var client = app.GetTestClient();
+
+        var response = await client.GetAsync("/openapi/v1.json");
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var paths = doc.RootElement.GetProperty("paths").EnumerateObject().Select(p => p.Name).ToList();
+        CollectionAssert.Contains(paths, "/products");
+        Assert.IsFalse(
+            paths.Any(p => p.Contains("api-test-spark", StringComparison.OrdinalIgnoreCase)),
+            "Harness paths leaked into OpenAPI: " + string.Join(", ", paths));
     }
 
     private static WebApplication BuildTestApp(

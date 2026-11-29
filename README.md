@@ -257,6 +257,8 @@ Open the harness directly: **[https://apitest.makeboldspark.com/api-test-spark/]
 4. **Remote call proxy** — when `EnableRemoteCallProxy` is enabled, endpoint calls for server-configured remote profiles are forwarded through `GET|POST|PUT|PATCH|DELETE /api-test-spark/remote-call?profileId=...&path=...`, avoiding browser CORS requirements and keeping server-held credentials (including OAuth client secrets and acquired tokens) out of the browser.
 5. **SPA fallback** — extensionless paths under `/api-test-spark/` serve `index.html` so client-side routing works. Unknown file extensions return HTTP 404.
 
+**OpenAPI hygiene** — the harness's own routes (`/api-test-spark/config`, `/remote-spec`, `/remote-call`) are excluded from your API explorer, so your `/openapi/v1.json` is identical in every environment. You no longer need an `OpenApiOptions.ShouldInclude` filter to hide them.
+
 ---
 
 ## Release Notes
