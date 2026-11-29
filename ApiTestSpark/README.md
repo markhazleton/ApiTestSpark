@@ -61,7 +61,7 @@ app.MapApiTestSpark(options =>
     options.OpenApiUrl             = "/openapi/v1.json";        // default: "/openapi.json"
     options.AuthScheme             = "Bearer";                  // pre-populates auth field
     options.DefaultHeaders["X-Tenant-Id"] = "acme";            // injected into every SPA request
-    options.Environments           = ["Development", "Staging"]; // empty = all environments
+    options.Environments           = ["Development", "Staging"]; // empty = Development only
     options.EnableDemoIntegrations = false;                     // hide JokeAPI + JSONPlaceholder
 });
 ```
@@ -73,7 +73,8 @@ app.MapApiTestSpark(options =>
 | `OpenApiUrl` | `"/openapi.json"` | URL of your OpenAPI v3 JSON document. `null` disables autodiscovery. |
 | `AuthScheme` | `null` | `"Bearer"`, `"ApiKey"`, or `"Basic"` — metadata only, never a token value. |
 | `DefaultHeaders` | `{}` | Headers injected into every host API SPA request. Must not contain credentials — values are served publicly via the config endpoint. Supports identity tokens below. |
-| `Environments` | `[]` (all) | Environment names where the harness is active. Empty = everywhere. Example: `["Development", "Staging"]` keeps it off production. |
+| `Environments` | `[]` (Development only) | Environment names where the harness is active. Empty = Development only. Example: `["Development", "Staging"]` keeps it off production. Ignored when `AllowAllEnvironments` is `true`. |
+| `AllowAllEnvironments` | `false` | Enable the harness in every environment, including Production. Logs a startup warning when active in Production. |
 | `CorsOrigins` | `[]` (same-origin) | Extra origins allowed to call the config endpoint. Use when the Vite dev server and .NET API run on different ports. |
 | `EnableVerboseLogging` | `false` | Emits `ILogger.LogDebug` for every asset served and SPA fallback. Alternatively set `Logging:LogLevel:ApiTestSpark=Debug` in appsettings. |
 | `EnableDemoIntegrations` | `true` | When `false`, hides the built-in JokeAPI and JSONPlaceholder demo screens from the home page and disables their routes. Set to `false` to present a clean harness showing only your host API and API Doc Builder. |

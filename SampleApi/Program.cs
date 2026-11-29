@@ -27,6 +27,7 @@ app.MapGroup("/orders").WithTags("Orders: Lifecycle").MapOrders();
 app.MapApiTestSpark(options =>
 {
     options.OpenApiUrl = "/openapi/v1.json";
+    options.AllowAllEnvironments = true; // public demo site: intentionally active in Production
     options.EnableRemoteCallProxy = true;
     options.RemoteApiProfiles.Add(new RemoteApiProfile
     {

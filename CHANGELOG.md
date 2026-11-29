@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking Changes
+
+- **Harness is now active only in Development by default.** `MapApiTestSpark()` with no `Environments` set previously mounted the SPA, config endpoint and remote-call proxy in every environment, including Production. It now mounts only when `IHostEnvironment.EnvironmentName` is `Development`; in any other environment the routes return 404 and an information message is logged.
+  - **Migration:** to keep the harness active outside Development, set `options.Environments = ["Development", "Staging"]` (list the environments you want) or `options.AllowAllEnvironments = true` for every environment. Hosts that relied on the old all-environments default (for example a public demo site) must opt in explicitly.
+  - **Semver:** MAJOR.
+
+### Added
+
+- **`ApiTestSparkOptions.AllowAllEnvironments`** — explicit opt-in to enable the harness in every environment; takes precedence over `Environments`.
+- **Production startup warning** — a warning is logged when the harness is active in the Production environment.
+
+### Fixed
+
+- **Harness routes hidden from the host's OpenAPI document** — the config, remote-spec and remote-call routes are excluded from API description, so a host's `/openapi/v1.json` no longer lists `/api-test-spark` paths in any environment.
+
 ### Security
 
 - **Log forging in SPA fallback debug log** — CR/LF characters are stripped from the request path before it is written to the verbose log (CodeQL `cs/log-forging`).

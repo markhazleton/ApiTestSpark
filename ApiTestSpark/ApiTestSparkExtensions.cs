@@ -168,16 +168,27 @@ public static class ApiTestSparkExtensions
         }
 
         // (c) Environment gating
-        if (options.Environments.Length > 0)
+        var env = app.Services.GetRequiredService<IHostEnvironment>();
+        if (!options.AllowAllEnvironments)
         {
-            var env = app.Services.GetRequiredService<IHostEnvironment>();
-            if (!options.Environments.Contains(env.EnvironmentName, StringComparer.OrdinalIgnoreCase))
+            string[] allowed = options.Environments.Length > 0
+                ? options.Environments
+                : [Environments.Development];
+            if (!allowed.Contains(env.EnvironmentName, StringComparer.OrdinalIgnoreCase))
             {
                 logger.LogInformation(
-                    "ApiTestSpark: Harness not registered — environment '{Env}' is not in allowed list [{Allowed}].",
-                    env.EnvironmentName, string.Join(", ", options.Environments));
+                    "ApiTestSpark: Harness not registered — environment '{Env}' is not in allowed list [{Allowed}]. " +
+                    "Set Environments or AllowAllEnvironments to enable it.",
+                    env.EnvironmentName, string.Join(", ", allowed));
                 return app;
             }
+        }
+
+        if (env.IsProduction())
+        {
+            logger.LogWarning(
+                "ApiTestSpark: Harness is active in the Production environment. " +
+                "It exposes an API testing UI and remote-call proxy; restrict access or remove it from Production.");
         }
 
         // (d) Validate OpenApiUrl format if provided

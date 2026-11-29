@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using ApiTestSpark;
 
@@ -526,7 +527,7 @@ public class HarnessIntegrationTests
     [TestMethod]
     public async Task SpaFallback_Production_CspDoesNotAllowLocalhostConnections()
     {
-        var app = BuildTestApp(environment: Environments.Production);
+        var app = BuildTestApp(o => o.AllowAllEnvironments = true, environment: Environments.Production);
         var client = app.GetTestClient();
 
         var response = await client.GetAsync("/api-test-spark/");
@@ -564,6 +565,70 @@ public class HarnessIntegrationTests
         var response = await client.GetAsync("/api-test-spark/");
 
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [TestMethod]
+    [DataRow("Production")]
+    [DataRow("Staging")]
+    public async Task DefaultOptions_DoNotMountHarness_OutsideDevelopment(string environment)
+    {
+        var app = BuildTestApp(environment: environment);
+        var client = app.GetTestClient();
+
+        Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/api-test-spark/")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync("/api-test-spark/config")).StatusCode);
+    }
+
+    [TestMethod]
+    public async Task DefaultOptions_MountHarness_InDevelopment()
+    {
+        var app = BuildTestApp(environment: Environments.Development);
+        var client = app.GetTestClient();
+
+        Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync("/api-test-spark/")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync("/api-test-spark/config")).StatusCode);
+    }
+
+    [TestMethod]
+    public async Task AllowAllEnvironments_MountsHarness_InProduction()
+    {
+        var app = BuildTestApp(o => o.AllowAllEnvironments = true, environment: Environments.Production);
+        var client = app.GetTestClient();
+
+        Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync("/api-test-spark/")).StatusCode);
+    }
+
+    [TestMethod]
+    public async Task AllowAllEnvironments_TakesPrecedenceOver_EnvironmentsList()
+    {
+        var app = BuildTestApp(
+            o => { o.AllowAllEnvironments = true; o.Environments = ["Staging"]; },
+            environment: Environments.Production);
+        var client = app.GetTestClient();
+
+        Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync("/api-test-spark/")).StatusCode);
+    }
+
+    [TestMethod]
+    public void ProductionActive_LogsStartupWarning_OnlyInProduction()
+    {
+        var production = new CapturingLoggerProvider();
+        BuildTestApp(o => o.AllowAllEnvironments = true, Environments.Production, null, production);
+        Assert.IsTrue(
+            production.Entries.Any(e => e.Level == LogLevel.Warning && e.Message.Contains("active in the Production")),
+            "Expected a Production startup warning");
+
+        var staging = new CapturingLoggerProvider();
+        BuildTestApp(o => o.Environments = ["Staging"], "Staging", null, staging);
+        Assert.IsFalse(
+            staging.Entries.Any(e => e.Message.Contains("active in the Production")),
+            "No Production warning expected outside Production");
+
+        var development = new CapturingLoggerProvider();
+        BuildTestApp(null, Environments.Development, null, development);
+        Assert.IsFalse(
+            development.Entries.Any(e => e.Message.Contains("active in the Production")),
+            "No Production warning expected in Development");
     }
 
     // ── New: CORS header behaviour ────────────────────────────────────────────
@@ -609,6 +674,7 @@ public class HarnessIntegrationTests
         Assert.IsNotNull(options.DefaultHeaders);
         Assert.AreEqual(0, options.DefaultHeaders.Count);
         Assert.AreEqual(0, options.Environments.Length);
+        Assert.IsFalse(options.AllowAllEnvironments);
         Assert.AreEqual(0, options.CorsOrigins.Length);
         Assert.IsFalse(options.EnableVerboseLogging);
         Assert.IsTrue(options.EnableDemoIntegrations);
@@ -1208,6 +1274,7 @@ public class HarnessIntegrationTests
         app.MapGet("/products", () => "ok");
         app.MapApiTestSpark(o =>
         {
+            o.AllowAllEnvironments = true;
             o.EnableRemoteCallProxy = true;
             o.RemoteApiProfiles.Add(new RemoteApiProfile
             {
@@ -1232,13 +1299,18 @@ public class HarnessIntegrationTests
     private static WebApplication BuildTestApp(
         Action<ApiTestSparkOptions>? configure,
         string environment,
-        ClaimsPrincipal? requestUser)
+        ClaimsPrincipal? requestUser,
+        ILoggerProvider? loggerProvider = null)
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions
         {
             EnvironmentName = environment,
         });
         builder.WebHost.UseTestServer();
+        if (loggerProvider is not null)
+        {
+            builder.Logging.AddProvider(loggerProvider);
+        }
         var app = builder.Build();
 
         if (requestUser is not null)
@@ -1257,6 +1329,27 @@ public class HarnessIntegrationTests
 }
 
 // ── Test helpers ─────────────────────────────────────────────────────────────
+
+internal sealed class CapturingLoggerProvider : ILoggerProvider
+{
+    public List<(LogLevel Level, string Message)> Entries { get; } = [];
+
+    public ILogger CreateLogger(string categoryName) => new CapturingLogger(Entries);
+
+    public void Dispose() { }
+
+    private sealed class CapturingLogger(List<(LogLevel Level, string Message)> entries) : ILogger
+    {
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
+        public bool IsEnabled(LogLevel logLevel) => true;
+
+        public void Log<TState>(
+            LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+            Func<TState, Exception?, string> formatter)
+            => entries.Add((logLevel, formatter(state, exception)));
+    }
+}
 
 internal sealed class MockHttpMessageHandler(HttpResponseMessage response) : HttpMessageHandler
 {
