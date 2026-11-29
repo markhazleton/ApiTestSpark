@@ -24,7 +24,7 @@ In: parse `responses.<code>.links`, runtime-expression evaluation (`$response.bo
 
 ## Future Health
 
-Expression evaluator should be reusable by ps-011 so the two do not diverge.
+Expression evaluator should be reusable by ps-011 (and through it ps-013 and ps-012) so the implementations do not diverge.
 
 ## Dependencies and Decisions
 

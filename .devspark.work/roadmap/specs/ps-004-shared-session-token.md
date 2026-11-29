@@ -3,7 +3,7 @@ id: ps-004
 title: One shared Bearer token for the host API
 status: proposed
 order: 40
-depends_on: []
+depends_on: [ps-003]
 blockers: []
 delivery: []
 ---
@@ -20,7 +20,7 @@ The host API's token is set once and sent from every endpoint tester, per remote
 
 ## Scope and Independence
 
-In: a token store following the `authStore` Zustand pattern, explorer-header field with clear, JWT expiry display, separate tokens per remote profile. Out: obtaining the token (ps-006) and storage choice (ps-003, to be respected once delivered). Stands alone.
+In: a token store following the `authStore` Zustand pattern, explorer-header field with clear, JWT expiry display, separate tokens per remote profile. The token store honors the `TokenStorage` choice delivered by ps-003, so user tokens are never persisted to `localStorage` without an opt-in path. Out: obtaining the token (ps-006). Stands alone once ps-003 has delivered.
 
 ## Future Health
 
@@ -28,7 +28,7 @@ New store joins the `src/store/index.ts` barrel. Constitution principles 5 (one 
 
 ## Dependencies and Decisions
 
-None. Related: ps-003, ps-006. Source: GitHub #15.
+Requires ps-003 (decided: sequencing it first keeps the Vision's safe-by-default attribute; the alternative was a Session/Memory default here). Related: ps-006. Source: GitHub #15.
 
 ## Completion Expectations
 
