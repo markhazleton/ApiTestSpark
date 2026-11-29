@@ -329,7 +329,8 @@ ApiTestSpark.Tests/    # .NET MSTest integration tests
 SampleApi/             # Demo + product site (live at apitest.makeboldspark.com)
 src/                   # React 19 / TypeScript SPA source
 scripts/               # PowerShell build, lint, and pack helpers
-bold-docs/             # Backbone rules, in-flight feature specs, system docs
+.knowledge/            # Constitution (rules), ADRs, release history, system docs
+.devspark/             # DevSpark framework (synced — do not hand-edit)
 ```
 
 ### React SPA Stack

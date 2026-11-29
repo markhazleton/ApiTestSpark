@@ -1,8 +1,8 @@
 # API Test Spark — Claude Code Instructions
 
-> **Engineering rules live in the backbone.**
+> **Engineering rules live in the constitution.**
 > All architectural decisions, code quality gates, and MUST/MUST-NOT constraints are
-> defined in `bold-docs/backbone.md`. This file covers only what is specific to
+> defined in `.knowledge/governance/constitution.md`. This file covers only what is specific to
 > operating Claude Code in this repository: commands, file paths, and
 > task-execution guidance. Do not duplicate backbone content here.
 
@@ -13,7 +13,7 @@ Dual-artifact repository:
 - **React SPA** (`src/`) — lightweight developer tool for testing and debugging REST APIs
 - **.NET NuGet library** (`ApiTestSpark/`) — embeds the SPA into any .NET 10 Minimal API via `MapApiTestSpark()`
 - **Demo site** (`SampleApi/`) — live at `https://apitest.makeboldspark.com`
-- **Bold framework** (`.bold/`) — spec-driven development workflows; in-flight work lives in `bold-docs/features/`, durable knowledge in `bold-docs/system/`, historical/completed work in `.archive/` (human-only — do not read it for current context)
+- **DevSpark framework** (`.devspark/`) — spec-driven development workflows; in-flight work lives in `.devspark.work/`, durable knowledge in `.knowledge/` (constitution, ADRs, release history, PR reviews, branding), historical/completed work in `.archive/` (human-only — do not read it for current context)
 
 ## Tech Stack
 
@@ -50,12 +50,12 @@ Dual-artifact repository:
 | .NET library      | `ApiTestSpark/`                        |
 | .NET tests        | `ApiTestSpark.Tests/`                  |
 | Demo/promo site   | `SampleApi/`                           |
-| In-flight features | `bold-docs/features/{id}/`            |
-| Durable system docs | `bold-docs/system/` (decisions, release history, PR reviews, branding) |
-| Backbone (rules)  | `bold-docs/backbone.md`                |
-| Project genome    | `bold-docs/project.json`               |
-| Bold framework    | `.bold/` (synced, do not hand-edit — see `AGENTS.md`) |
-| Personal overrides | `.bold-user/{git-user}/`              |
+| In-flight work    | `.devspark.work/`                      |
+| Durable knowledge | `.knowledge/` (governance/constitution, system/decisions, system/branding); historical release notes and PR reviews live in `.archive/system/` |
+| Constitution (rules) | `.knowledge/governance/constitution.md` |
+| Project genome    | `.knowledge/project.json`              |
+| DevSpark framework | `.devspark/` (synced, do not hand-edit — see `AGENTS.md`) |
+| Personal overrides | `.devspark.work/{git-user}/commands/` |
 | Historical archive | `.archive/` (human-only, never read for current context) |
 | Scripts           | `scripts/build/`, `scripts/lint/`       |
 
@@ -74,22 +74,28 @@ Dual-artifact repository:
 - Changes to `MapApiTestSpark`, `ApiTestSparkOptions`, or `ApiTestSparkExtensions` require updating `PublicAPI.Shipped.txt` and a semver decision (`SEMVER: MAJOR` or `SEMVER: MINOR` in the PR title)
 - `VITE_BASE_PATH` unset = standalone build at `/`; set to `/api-test-spark/` = NuGet embedded build
 
-## Bold Workflow
+## DevSpark Workflow
 
-- **Plan a feature**: `/bold-plan` → creates/updates `bold-docs/features/{id}/spec.md`, `plan.md`, `tasks.md`
-- **Clarify**: `/bold-plan-clarify` — resolve underspecified areas before planning proceeds
-- **Critic**: `/bold-plan-critic` — adversarial risk review of spec/plan/tasks
-- **Analyze**: `/bold-plan-analyze` — cross-artifact consistency check
-- **Checklist**: `/bold-plan-checklist` — generate a feature-specific checklist
-- **Build**: `/bold-build` — execute the plan's tasks; `/bold-build-status` to check gate status
-- **Ship**: `/bold-ship` — prep for merge; `/bold-ship-review` for PR review, `/bold-ship-address` to address review findings, `/bold-ship-harvest` to harvest a completed feature into `bold-docs/system/` and `.archive/`
-- **Personalize**: `/bold-personalize` — create a personal command override under `.bold-user/{git-user}/`; `/bold-personalize-validate` to check it
-- **Next**: `/bold-next` — surfaces what to do next given current repo state
-- **Upgrade Bold itself**: `/bold-install` — re-syncs `.bold/` from the source manifest
+Commands start only when typed as slash commands. Each resolves a prompt via a three-tier override
+chain: `.devspark.work/{git-user}/commands/` → `.devspark.work/commands/` → `.devspark/defaults/commands/`.
 
-## Backbone Reference
+- **Specify**: `/devspark-specify` — define requirements and user stories
+- **Clarify**: `/devspark-clarify` — resolve underspecified areas before planning proceeds
+- **Plan**: `/devspark-plan` — create the implementation plan
+- **Critic**: `/devspark-critic` — adversarial risk review of spec/plan/tasks
+- **Analyze**: `/devspark-analyze` — cross-artifact consistency check
+- **Checklist**: `/devspark-checklist` — generate a feature-specific checklist
+- **Tasks**: `/devspark-tasks` — break the plan into actionable tasks
+- **Implement**: `/devspark-implement` — execute the tasks
+- **Quick fix**: `/devspark-quickfix` — lightweight bug-fix workflow
+- **Ship**: `/devspark-create-pr` / `/devspark-update-pr` — draft or update a PR; `/devspark-pr-review` for constitution-based review, `/devspark-address-pr-review` to address findings, `/devspark-closeout` to close out completed work
+- **Personalize**: `/devspark-personalize {command}` — create a personal command override under `.devspark.work/{git-user}/commands/`
+- **Next**: `/devspark-next` — surfaces what to do next given current repo state
+- **Upgrade DevSpark itself**: re-run the quickstart — `/devspark Follow the instructions at https://dev.makeboldspark.com/raw/quickstart/devspark_quickstart_claudecode.md`
 
-The following principles from `bold-docs/backbone.md` are blocking gates for all work:
+## Constitution Reference
+
+The following principles from `.knowledge/governance/constitution.md` are blocking gates for all work:
 
 | #    | Principle                                                      | Gate              |
 |------|----------------------------------------------------------------|-------------------|
