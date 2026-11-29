@@ -136,7 +136,7 @@ public class HarnessIntegrationTests
         var app = BuildTestApp(o => o.CorsOrigins = ["https://portal.example.com"]);
         var client = app.GetTestClient();
 
-        var request = new HttpRequestMessage(HttpMethod.Get, "/api-test-spark/config");
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/api-test-spark/config");
         request.Headers.TryAddWithoutValidation("Origin", "https://portal.example.com");
         var response = await client.SendAsync(request);
 
@@ -1052,11 +1052,12 @@ public class HarnessIntegrationTests
         var response = await client.GetAsync("/api-test-spark/remote-spec?profileId=orders");
 
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        Assert.AreEqual("https://orders.example.com/openapi.json", handler.LastRequest?.RequestUri?.ToString());
-        Assert.IsNotNull(handler.LastRequest);
-        Assert.IsTrue(handler.LastRequest.Headers.TryGetValues("X-Api-Key", out var apiKeyValues));
+        var lastRequest = handler.LastRequest;
+        Assert.IsNotNull(lastRequest);
+        Assert.AreEqual("https://orders.example.com/openapi.json", lastRequest.RequestUri?.ToString());
+        Assert.IsTrue(lastRequest.Headers.TryGetValues("X-Api-Key", out var apiKeyValues));
         Assert.AreEqual("server-secret", apiKeyValues.Single());
-        Assert.AreEqual("Bearer server-token", handler.LastRequest?.Headers.Authorization?.ToString());
+        Assert.AreEqual("Bearer server-token", lastRequest.Headers.Authorization?.ToString());
     }
 
     [TestMethod]
@@ -1146,10 +1147,10 @@ public class HarnessIntegrationTests
         });
         var client = app.GetTestClient();
 
-        var request = new StringContent("{\"name\":\"Ada\"}", System.Text.Encoding.UTF8, "application/json");
+        using var content = new StringContent("{\"name\":\"Ada\"}", System.Text.Encoding.UTF8, "application/json");
         var response = await client.PostAsync(
             "/api-test-spark/remote-call?profileId=orders&path=%2Fapi%2Fauthors%3Flimit%3D5",
-            request);
+            content);
 
         Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         Assert.AreEqual("{\"created\":true}", await response.Content.ReadAsStringAsync());
