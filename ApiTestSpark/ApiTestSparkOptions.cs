@@ -113,10 +113,18 @@ public class ApiTestSparkOptions
     public Dictionary<string, string> DefaultHeaders { get; set; } = new();
 
     /// <summary>
-    /// Environments in which the harness is active. Empty array = all environments.
+    /// Environments in which the harness is active. Empty array (the default) = Development only.
     /// Example: new[] { "Development", "Staging" }
+    /// Ignored when <see cref="AllowAllEnvironments"/> is true.
     /// </summary>
     public string[] Environments { get; set; } = [];
+
+    /// <summary>
+    /// When true, the harness is active in every environment, including Production, and
+    /// <see cref="Environments"/> is ignored. Default: false (Development only).
+    /// A startup warning is logged when the harness is active in Production.
+    /// </summary>
+    public bool AllowAllEnvironments { get; set; }
 
     /// <summary>
     /// When true, emits ILogger.LogDebug for every static asset request and SPA fallback.

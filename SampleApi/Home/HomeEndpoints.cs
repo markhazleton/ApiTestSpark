@@ -493,8 +493,13 @@ app.<span class="cm">Run</span>();</pre>
                         </tr>
                         <tr>
                             <td>Environments</td>
-                            <td>[] (all)</td>
-                            <td>Environment names where the harness is active. Empty array enables it everywhere. Example: <code class="inline">["Development", "Staging"]</code> keeps it off production.</td>
+                            <td>[] (Development only)</td>
+                            <td>Environment names where the harness is active. Empty array enables it in Development only. Example: <code class="inline">["Development", "Staging"]</code> keeps it off production. Ignored when <code class="inline">AllowAllEnvironments</code> is true.</td>
+                        </tr>
+                        <tr>
+                            <td>AllowAllEnvironments</td>
+                            <td>false</td>
+                            <td>Enables the harness in every environment, including Production. A startup warning is logged when it is active in Production.</td>
                         </tr>
                         <tr>
                             <td>CorsOrigins</td>
@@ -1124,7 +1129,7 @@ GetById(<span class="kw">int</span> id, ProductCache cache) =>
                     </div>
                     <div>
                         <h3>Is it safe to leave enabled in production?</h3>
-                        <p style="color:#475569;margin-top:0.25rem;">The config endpoint is publicly accessible and returns metadata (auth scheme, header names) — never token values. For production we recommend using <code class="inline">Environments = ["Development", "Staging"]</code> or adding network-level access controls (e.g. IP allowlist on your reverse proxy) to restrict access.</p>
+                        <p style="color:#475569;margin-top:0.25rem;">The config endpoint is publicly accessible and returns metadata (auth scheme, header names) — never token values. By default the harness is active only in Development. To enable it elsewhere, set <code class="inline">Environments = ["Development", "Staging"]</code> (or <code class="inline">AllowAllEnvironments = true</code> to include Production, which logs a startup warning) and add network-level access controls (e.g. IP allowlist on your reverse proxy) to restrict access.</p>
                     </div>
                     <div>
                         <h3>Will it conflict with other middleware?</h3>
@@ -1132,7 +1137,7 @@ GetById(<span class="kw">int</span> id, ProductCache cache) =>
                     </div>
                     <div>
                         <h3>How do I add the harness only in Development without an environment check in code?</h3>
-                        <p style="color:#475569;margin-top:0.25rem;">Set <code class="inline">options.Environments = ["Development"]</code>. The library checks <code class="inline">IHostEnvironment.EnvironmentName</code> at startup and skips registration if the current environment is not in the list.</p>
+                        <p style="color:#475569;margin-top:0.25rem;">This is the default. With no <code class="inline">Environments</code> set, the library checks <code class="inline">IHostEnvironment.EnvironmentName</code> at startup and skips registration unless it is Development. List more environments with <code class="inline">options.Environments</code>, or use <code class="inline">AllowAllEnvironments = true</code> to enable every environment.</p>
                     </div>
                     <div>
                         <h3>Does it support OpenAPI v2 / Swagger 2.0?</h3>

@@ -137,7 +137,7 @@ app.MapApiTestSpark(options =>
     options.OpenApiUrl              = "/openapi/v1.json";   // default: "/openapi.json"
     options.AuthScheme              = "Bearer";             // "Bearer" | "ApiKey" | "Basic" | null
     options.DefaultHeaders["X-Tenant-Id"] = "acme";
-    options.Environments            = ["Development", "Staging"];
+    options.Environments            = ["Development", "Staging"];   // default: Development only
     options.CorsOrigins             = ["http://localhost:5151"];
     options.EnableVerboseLogging    = false;
     options.EnableDemoIntegrations  = false;                // hide JokeAPI + JSONPlaceholder demos
@@ -149,7 +149,8 @@ app.MapApiTestSpark(options =>
 | `OpenApiUrl` | `"/openapi.json"` | Relative or absolute URL of your OpenAPI v3 JSON document |
 | `AuthScheme` | `null` | Advertises the auth scheme to the UI — never a token value |
 | `DefaultHeaders` | `{}` | Headers injected into every request the SPA sends to your API |
-| `Environments` | `[]` (all) | Environment names where the harness is active; empty = everywhere |
+| `Environments` | `[]` (Development only) | Environment names where the harness is active; empty = Development only. Ignored when `AllowAllEnvironments` is `true` |
+| `AllowAllEnvironments` | `false` | Enable the harness in every environment, including Production. Logs a startup warning in Production |
 | `CorsOrigins` | `[]` | Extra origins allowed to call the config endpoint |
 | `EnableVerboseLogging` | `false` | Emits `ILogger.LogDebug` for every asset served and SPA fallback |
 | `EnableDemoIntegrations` | `true` | When `false`, hides the built-in JokeAPI and JSONPlaceholder demo screens and disables their routes. Set to `false` for a clean harness showing only your host API. |
@@ -376,7 +377,7 @@ dotnet test ApiTestSpark.Tests  # Run integration tests
 ## Security
 
 - The `/api-test-spark/config` endpoint is publicly accessible and returns metadata only — auth scheme name and header names, never token values.
-- Use `options.Environments = ["Development", "Staging"]` to prevent the harness from loading in production.
+- The harness is active only in Development by default. Use `options.Environments = ["Development", "Staging"]` to add environments, or `options.AllowAllEnvironments = true` to enable it everywhere (a startup warning is logged in Production).
 - API tokens stored in the browser are base64-obfuscated in `localStorage` — treat the browser as an untrusted environment.
 
 ---
