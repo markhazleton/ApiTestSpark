@@ -9,7 +9,7 @@
 
     <!-- NuGet package metadata -->
     <PackageId>ApiTestSpark</PackageId>
-    <Version>2.1.0</Version>
+    <Version>3.0.0</Version>
     <Authors>Make Bold Solutions; Mark Hazleton</Authors>
     <Company>Make Bold Solutions</Company>
     <Copyright>Copyright © Make Bold Solutions 2026</Copyright>
@@ -35,11 +35,10 @@
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageReleaseNotes>2.1.0 — Package and security maintenance. Clears high-severity npm audit
-      and NuGet audit findings (browserslist, Microsoft.Build.Tasks.Git via SourceLink 10.0.401), updates
-      .NET test and OpenAPI dependencies, and improves OAS 3.1 support in the SPA: schema examples[0] is
-      used when example is absent, and oneOf/anyOf null wrappers are shown as nullable. No public API
-      changes. See CHANGELOG.md for full history.</PackageReleaseNotes>
+    <PackageReleaseNotes>3.0.0 — Breaking: MapApiTestSpark() with no options is now active only in Development.
+      Set options.Environments or options.AllowAllEnvironments = true to enable it elsewhere (a startup
+      warning is logged in Production). Harness routes are hidden from the host OpenAPI document, and all
+      dependencies are updated to their latest safe versions. See CHANGELOG.md for migration and full history.</PackageReleaseNotes>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
 
     <!-- Build quality -->

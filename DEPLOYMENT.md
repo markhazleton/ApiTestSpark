@@ -15,13 +15,13 @@ The package is **not manually deployed** — it is published automatically by th
 
 ### Publish a new version
 
-1. Update `version` in `package.json` (e.g. `2.1.0`)
-2. Add a `[v2.1.0]` entry to `CHANGELOG.md`
+1. Update `version` in `package.json` (e.g. `3.0.0`)
+2. Add a `[v3.0.0]` entry to `CHANGELOG.md`
 3. Commit and push
 4. Tag and push:
 
 ```powershell
-git tag -a v2.1.0 -m "Release v2.1.0"
+git tag -a v3.0.0 -m "Release v3.0.0"
 git push origin main --tags
 ```
 

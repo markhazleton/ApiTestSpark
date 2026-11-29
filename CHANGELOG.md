@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v3.0.0] - 2026-11-29
+
 ### Breaking Changes
 
 - **Harness is now active only in Development by default.** `MapApiTestSpark()` with no `Environments` set previously mounted the SPA, config endpoint and remote-call proxy in every environment, including Production. It now mounts only when `IHostEnvironment.EnvironmentName` is `Development`; in any other environment the routes return 404 and an information message is logged.
@@ -360,7 +362,8 @@ None. The new `RemoteApiProfiles` collection and `RemoteApiProfile` model are ad
 
 - Mark Hazleton
 
-[Unreleased]: https://github.com/MarkHazleton/ApiTestSpark/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/MarkHazleton/ApiTestSpark/compare/v3.0.0...HEAD
+[v3.0.0]: https://github.com/MarkHazleton/ApiTestSpark/compare/v2.1.0...v3.0.0
 [v2.1.0]: https://github.com/MarkHazleton/ApiTestSpark/compare/v2.0.1...v2.1.0
 [v2.0.1]: https://github.com/MarkHazleton/ApiTestSpark/compare/v2.0.0...v2.0.1
 [v2.0.0]: https://github.com/MarkHazleton/ApiTestSpark/compare/v1.8.0...v2.0.0

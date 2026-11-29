@@ -1,0 +1,95 @@
+{
+  "archive_root": ".archive/2026-11-29",
+  "items": [
+    {
+      "archived": ".archive/2026-11-29/pr-review/pr-29.md",
+      "files": [
+        {
+          "path": "pr-29.md",
+          "sha256": "cf4ba132ee5005392f00b38d96963a4918482363b0f015eec17311667ba377c7"
+        }
+      ],
+      "in_release_window": true,
+      "is_file": true,
+      "kind": "work-product",
+      "last_commit": "62ea9e038c43c9c261057c259d93a35e843e241f",
+      "original": ".devspark.work/pr-review/pr-29.md"
+    },
+    {
+      "archived": ".archive/2026-11-29/pr-review/pr-30.md",
+      "files": [
+        {
+          "path": "pr-30.md",
+          "sha256": "293609529f4cca6cb365fad0b55beebdc2cd00926cbfd7913abaa9c649792178"
+        }
+      ],
+      "in_release_window": true,
+      "is_file": true,
+      "kind": "work-product",
+      "last_commit": "75623ecd07ccf0c547439aa6a509549dfafa7015",
+      "original": ".devspark.work/pr-review/pr-30.md"
+    },
+    {
+      "archived": ".archive/2026-11-29/pr-review/pr-31.md",
+      "files": [
+        {
+          "path": "pr-31.md",
+          "sha256": "7e03fe286108fc54faea7895a638bcc6e75e4d9e6b01952b7649c8ecef131ac5"
+        }
+      ],
+      "in_release_window": true,
+      "is_file": true,
+      "kind": "work-product",
+      "last_commit": "c1e9c71e5ad2bc3b90d331f41a40515eabaa3151",
+      "original": ".devspark.work/pr-review/pr-31.md"
+    },
+    {
+      "archived": ".archive/2026-11-29/roadmap/specs/complete/ps-001-exclude-harness-routes-from-openapi.md",
+      "files": [
+        {
+          "path": "ps-001-exclude-harness-routes-from-openapi.md",
+          "sha256": "f43dbb1a9cf3bd35a4e59bb08a4691d444c45ce0f5de6dc22811120ddd7e84e2"
+        }
+      ],
+      "in_release_window": true,
+      "is_file": true,
+      "kind": "prospective-spec",
+      "last_commit": "e1e8c64e84da96bc960bd4659a36ad514c550788",
+      "original": ".devspark.work/roadmap/specs/complete/ps-001-exclude-harness-routes-from-openapi.md",
+      "roadmap_status": "complete"
+    },
+    {
+      "archived": ".archive/2026-11-29/roadmap/specs/complete/ps-002-secure-by-default-environments.md",
+      "files": [
+        {
+          "path": "ps-002-secure-by-default-environments.md",
+          "sha256": "3dbd5ebaec758b1d24c3945f71402a337f5c4fda088b932a0890c6190d6fa5f4"
+        }
+      ],
+      "in_release_window": true,
+      "is_file": true,
+      "kind": "prospective-spec",
+      "last_commit": "e1e8c64e84da96bc960bd4659a36ad514c550788",
+      "original": ".devspark.work/roadmap/specs/complete/ps-002-secure-by-default-environments.md",
+      "roadmap_status": "complete"
+    },
+    {
+      "archived": ".archive/2026-11-29/roadmap/specs/complete/ps-014-dependencies-at-latest-safe-versions.md",
+      "files": [
+        {
+          "path": "ps-014-dependencies-at-latest-safe-versions.md",
+          "sha256": "297c73953fe8c6e4b422e66aa4ab98fd8ec74466a90bd26dbc788f18f965710b"
+        }
+      ],
+      "in_release_window": true,
+      "is_file": true,
+      "kind": "prospective-spec",
+      "last_commit": "a1677a434c702c21933a0ee26d48069ebb2ad82e",
+      "original": ".devspark.work/roadmap/specs/complete/ps-014-dependencies-at-latest-safe-versions.md",
+      "roadmap_status": "complete"
+    }
+  ],
+  "release": "3.0.0",
+  "release_from": "v2.1.0",
+  "schema": 1
+}

@@ -67,3 +67,5 @@ ApiTestSpark.RemoteApiProfileOAuth.ClientSecret.set -> void
 ApiTestSpark.RemoteApiProfileOAuth.TokenEndpointUrl.get -> string!
 ApiTestSpark.RemoteApiProfileOAuth.TokenEndpointUrl.set -> void
 static ApiTestSpark.ApiTestSparkExtensions.MapApiTestSpark(this Microsoft.AspNetCore.Builder.WebApplication! app, System.Action<ApiTestSpark.ApiTestSparkOptions!>? configure = null) -> Microsoft.AspNetCore.Builder.WebApplication!
+ApiTestSpark.ApiTestSparkOptions.AllowAllEnvironments.get -> bool
+ApiTestSpark.ApiTestSparkOptions.AllowAllEnvironments.set -> void

@@ -1,3 +1,1 @@
 #nullable enable
-ApiTestSpark.ApiTestSparkOptions.AllowAllEnvironments.get -> bool
-ApiTestSpark.ApiTestSparkOptions.AllowAllEnvironments.set -> void

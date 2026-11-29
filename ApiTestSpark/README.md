@@ -42,10 +42,11 @@ Navigate to `https://localhost:{port}/api-test-spark/` — the harness autodisco
 
 ---
 
-## Latest Updates (v2.1.0)
+## Latest Updates (v3.0.0)
 
-- **Security and package maintenance** — cleared high-severity npm and NuGet audit findings and updated .NET dependencies. No public API changes.
-- **Better OAS 3.1 support** — the harness reads schema `examples[0]` when `example` is absent, and shows `oneOf`/`anyOf` wrappers with a `null` branch as nullable (the .NET 10 default output).
+- **Breaking: Development only by default** — `MapApiTestSpark()` with no options is now active only in Development. Set `options.Environments` or `options.AllowAllEnvironments = true` to enable it elsewhere; a startup warning is logged when it is active in Production.
+- **Hidden from OpenAPI** — the harness routes no longer appear in the host's OpenAPI document.
+- **Dependencies updated** to their latest safe versions.
 
 See [../CHANGELOG.md](../CHANGELOG.md) for full details.
 

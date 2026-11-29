@@ -141,7 +141,7 @@ The SPA cannot know the host app's base URL at build time (the package is embedd
       "proxyMode": "server"
     }
   ],
-  "harnessVersion": "2.1.0",
+  "harnessVersion": "3.0.0",
   "harnessBuiltAt": "2026-09-23T23:30:00Z"
 }
 ```
@@ -183,7 +183,7 @@ Every `PackageReference` consumer-facing property is declared in the `<PropertyG
 | Property | Value | Rationale |
 |----------|-------|-----------|
 | `PackageId` | `ApiTestSpark` | Unique, prefix-reservable identifier |
-| `Version` | `2.1.0` | SemVer; set via `/p:Version` at pack time from `package.json` |
+| `Version` | `3.0.0` | SemVer; set via `/p:Version` at pack time from `package.json` |
 | `Authors` | `Make Bold Solutions; Mark Hazleton` | NuGet author display |
 | `Company` | `Make Bold Solutions` | Package ownership and assembly metadata |
 | `PackageLicenseExpression` | `MIT` | SPDX identifier — replaces deprecated `LicenseUrl` |
