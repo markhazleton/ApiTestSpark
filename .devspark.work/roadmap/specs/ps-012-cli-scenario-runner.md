@@ -3,7 +3,7 @@ id: ps-012
 title: Command-line scenario runner for CI
 status: proposed
 order: 120
-depends_on: [ps-011]
+depends_on: [ps-011, ps-013]
 blockers: []
 delivery: []
 ---
@@ -28,7 +28,7 @@ Adds a second distributable, so `pack.ps1`, release and semver workflow change. 
 
 ## Dependencies and Decisions
 
-Requires ps-011. Uncertainty: the issue says same engine as the SPA, but the SPA engine is TypeScript and the tool is .NET (port, embedded runtime, or a shared spec with two implementations). Source: GitHub #23.
+Requires ps-011 (scenario semantics) and ps-013 (Arazzo files are the CLI's input). Uncertainty: the issue says same engine as the SPA, but the SPA engine is TypeScript and the tool is .NET (port, embedded runtime, or a shared spec with two implementations). Source: GitHub #23.
 
 ## Completion Expectations
 
