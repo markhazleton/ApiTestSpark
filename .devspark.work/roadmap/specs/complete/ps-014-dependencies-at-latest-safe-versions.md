@@ -1,11 +1,11 @@
 ---
 id: ps-014
 title: NuGet and npm dependencies at the latest safe versions
-status: proposed
+status: complete
 order: 25
 depends_on: []
 blockers: []
-delivery: []
+delivery: ["PR #31", "merge bd1e09a"]
 ---
 
 # ps-014: NuGet and npm dependencies at the latest safe versions

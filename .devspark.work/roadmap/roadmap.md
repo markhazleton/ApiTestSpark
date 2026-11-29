@@ -37,7 +37,7 @@ Evidence from v2.1.0 (`package.json`, `ApiTestSpark/`, `src/`):
 | Error comprehension | Improve | Problem details and Retry-After not understood | [ps-009](specs/ps-009-problem-details-and-retry-after.md) |
 | Repeatable validation | Add | No saved scenarios or assertions; no portable file format | [ps-011](specs/ps-011-saved-scenarios.md), [ps-013](specs/ps-013-arazzo-import-export.md) |
 | CI validation | Add | No command-line runner | [ps-012](specs/ps-012-cli-scenario-runner.md) |
-| Dependency currency | Improve | npm and NuGet packages lag their latest safe releases; updates are manual (no Dependabot) | [ps-014](specs/ps-014-dependencies-at-latest-safe-versions.md) |
+| Dependency currency | Keep | Closed by ps-014 (merged, unreleased): npm and NuGet packages at their latest safe releases within the current majors; updates remain manual (no Dependabot) | [ps-014](specs/complete/ps-014-dependencies-at-latest-safe-versions.md) |
 | Remote API parity | Investigate | The Vision treats remote APIs as equals to the host. ps-004 keeps per-profile tokens, but ps-006 (sign-in), ps-007 (mailbox), ps-008 to ps-010 and ps-011 are specified for the host only | None yet; see Open Decisions |
 
 ## Strategy
@@ -65,7 +65,7 @@ a custom scenario format (rejected in the issue in favor of Arazzo for interoper
 
 ## Journey
 
-- **Near term (suggested v2.2):** [ps-001](specs/complete/ps-001-exclude-harness-routes-from-openapi.md), [ps-002](specs/complete/ps-002-secure-by-default-environments.md), [ps-014](specs/ps-014-dependencies-at-latest-safe-versions.md), [ps-003](specs/ps-003-token-storage-option.md),
+- **Near term (suggested v2.2):** [ps-001](specs/complete/ps-001-exclude-harness-routes-from-openapi.md), [ps-002](specs/complete/ps-002-secure-by-default-environments.md), [ps-014](specs/complete/ps-014-dependencies-at-latest-safe-versions.md), [ps-003](specs/ps-003-token-storage-option.md),
   [ps-004](specs/ps-004-shared-session-token.md), [ps-005](specs/ps-005-response-variables.md). Mostly SPA work with small server-side changes; only ps-002
   is behavior-breaking. Deliver ps-003 before ps-004 so user tokens are never persisted without a storage choice.
 - **Medium term:** [ps-006](specs/ps-006-signin-flow-with-refresh.md) (sign-in and refresh), [ps-007](specs/ps-007-dev-mailbox-inbox-panel.md) (mailbox inbox),
@@ -74,7 +74,7 @@ a custom scenario format (rejected in the issue in favor of Arazzo for interoper
 - **Long term:** [ps-011](specs/ps-011-saved-scenarios.md) (scenarios in the browser), [ps-013](specs/ps-013-arazzo-import-export.md) (Arazzo import and export)
   and [ps-012](specs/ps-012-cli-scenario-runner.md) (CLI runner), the last gated on the shared-engine experiment above.
 
-ps-001 and ps-002 are complete (merged, not yet released). All other items are `proposed`; none is marked `ready` until its boundary is accepted.
+ps-001, ps-002 and ps-014 are complete (merged, not yet released). All other items are `proposed`; none is marked `ready` until its boundary is accepted.
 
 ## Open Decisions
 
