@@ -210,7 +210,7 @@ Files packed at the `.nupkg` root:
 Source Link lets consumers step into the library's source code from within Visual Studio or Rider without manually downloading anything.
 
 ```xml
-<PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.401" PrivateAssets="All" />
+<PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.404" PrivateAssets="All" />
 
 <PublishRepositoryUrl>true</PublishRepositoryUrl>
 <EmbedUntrackedSources>true</EmbedUntrackedSources>

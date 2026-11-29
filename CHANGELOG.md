@@ -18,6 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`ApiTestSparkOptions.AllowAllEnvironments`** — explicit opt-in to enable the harness in every environment; takes precedence over `Environments`.
 - **Production startup warning** — a warning is logged when the harness is active in the Production environment.
 
+### Changed
+
+- **Dependencies brought to the latest safe versions** — no known vulnerabilities before or after (`npm audit` and the NuGet vulnerability check report none). Every package moved to its newest release within its current major line; the three major jumps stay out on purpose (TypeScript 7, the .NET 11 line, `Microsoft.OpenApi` 3).
+  - npm: `react` / `react-dom` 19.2.7 → 19.3.1, `vite` 8.0.16 → 8.4.0, `eslint` 10.5.0 → 10.16.0, `typescript-eslint` 8.61.1 → 8.74.0, `@tanstack/react-query` 5.101.0 → 5.108.4, `zustand` 5.0.14 → 5.1.0, `react-router-dom` 7.18.2 → 7.18.7, `tailwindcss` / `@tailwindcss/postcss` 4.3.3 → 4.3.5, `@vitejs/plugin-react` 6.0.2 → 6.3.0, plus the Application Insights, `@types/*`, `postcss`, `autoprefixer`, `globals`, `uuid`, `rimraf` and `eslint-plugin-react-refresh` packages. `typescript` stays on 6.0.x.
+  - NuGet: `Microsoft.AspNetCore.OpenApi` and `Microsoft.AspNetCore.Mvc.Testing` 10.0.12 → 10.0.15, `Microsoft.OpenApi` 2.12.2 → 2.13.1, `Microsoft.SourceLink.GitHub` 10.0.401 → 10.0.404, `MSTest.*` 4.4.1 → 4.5.3, `Microsoft.NET.Test.Sdk` 18.10.1 → 18.12.0.
+  - Embedded SPA size: JS and CSS grew about 4.8% raw (548,904 → 575,551 bytes; 169,427 → 177,397 gzipped), all in the `vendor-react` chunk, from `react-dom` 19.3.
+  - No public API changes.
+
 ### Fixed
 
 - **Harness routes hidden from the host's OpenAPI document** — the config, remote-spec and remote-call routes are excluded from API description, so a host's `/openapi/v1.json` no longer lists `/api-test-spark` paths in any environment.
