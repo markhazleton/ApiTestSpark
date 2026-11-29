@@ -1,11 +1,11 @@
 ---
 id: ps-002
 title: Harness enabled only in Development unless explicitly opted in
-status: proposed
+status: complete
 order: 20
 depends_on: []
 blockers: []
-delivery: []
+delivery: ["PR #30", "merge 23a95cc"]
 ---
 
 # ps-002: Harness enabled only in Development unless explicitly opted in
