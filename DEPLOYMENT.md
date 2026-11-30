@@ -25,7 +25,7 @@ git tag -a v3.0.0 -m "Release v3.0.0"
 git push origin main --tags
 ```
 
-The `publish-nuget.yml` workflow fires, runs the full quality gate (lint, TypeScript, .NET build, 53 integration tests, vulnerability audit), packs the library, and pushes `ApiTestSpark.3.0.0.nupkg` + `ApiTestSpark.3.0.0.snupkg` to [nuget.org/packages/ApiTestSpark](https://www.nuget.org/packages/ApiTestSpark) using [NuGet Trusted Publishing](#nuget-trusted-publishing) (no long-lived API key). A GitHub Release is also created with `CHANGELOG.md` as the body.
+The `publish-nuget.yml` workflow fires, runs the full quality gate (lint, TypeScript, .NET build, 61 integration tests, vulnerability audit), packs the library, and pushes `ApiTestSpark.3.0.0.nupkg` + `ApiTestSpark.3.0.0.snupkg` to [nuget.org/packages/ApiTestSpark](https://www.nuget.org/packages/ApiTestSpark) using [NuGet Trusted Publishing](#nuget-trusted-publishing) (no long-lived API key). A GitHub Release is also created with `CHANGELOG.md` as the body.
 
 ### NuGet Trusted Publishing
 
