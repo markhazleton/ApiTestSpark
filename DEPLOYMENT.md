@@ -25,7 +25,16 @@ git tag -a v3.0.0 -m "Release v3.0.0"
 git push origin main --tags
 ```
 
-The `publish-nuget.yml` workflow fires, runs the full quality gate (lint, TypeScript, .NET build, 53 integration tests, vulnerability audit), packs the library, and pushes `ApiTestSpark.2.1.0.nupkg` + `ApiTestSpark.2.1.0.snupkg` to [nuget.org/packages/ApiTestSpark](https://www.nuget.org/packages/ApiTestSpark) using the `NUGET_API_KEY` repository secret. A GitHub Release is also created with `CHANGELOG.md` as the body.
+The `publish-nuget.yml` workflow fires, runs the full quality gate (lint, TypeScript, .NET build, 53 integration tests, vulnerability audit), packs the library, and pushes `ApiTestSpark.3.0.0.nupkg` + `ApiTestSpark.3.0.0.snupkg` to [nuget.org/packages/ApiTestSpark](https://www.nuget.org/packages/ApiTestSpark) using [NuGet Trusted Publishing](#nuget-trusted-publishing) (no long-lived API key). A GitHub Release is also created with `CHANGELOG.md` as the body.
+
+### NuGet Trusted Publishing
+
+The workflow signs in to nuget.org with a short-lived token from GitHub OIDC (`NuGet/login`), so there is no API key to rotate or expire.
+
+- **Policy on nuget.org** (Manage trusted publishing policies): Publisher `GitHub Actions`, repository owner `markhazleton`, repository `ApiTestSpark`, Workflow File `publish-nuget.yml` (the file name only, not a URL), Environment empty (the job declares none), scopes Push and Stage, package pattern `ApiTestSpark`.
+- **Repository secret `NUGET_USER`**: the nuget.org username of the policy creator (not an email, and not an API key). Set it under Settings → Secrets and variables → Actions.
+- **Workflow permission**: the job needs `id-token: write`, already set in `publish-nuget.yml`. The login and push steps run only on `v*` tags.
+- **Troubleshooting**: a 401 from the token exchange names the mismatched field (workflow file, environment, repository). Fix the policy, then re-run the failed job. A re-run uses the workflow file at the tagged commit, so a workflow fix needs the tag moved or a new version.
 
 ### Build the package locally
 

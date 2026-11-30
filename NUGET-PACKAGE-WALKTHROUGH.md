@@ -386,7 +386,7 @@ VERSION=$(node -p "require('./package.json').version")
 dotnet pack --no-build /p:Version=$VERSION
 unzip -l *.nupkg      ← verify icon.png, README.md, LICENSE present
 Upload artifact
-dotnet nuget push *.nupkg   → nuget.org (NUGET_API_KEY secret, --skip-duplicate)
+dotnet nuget push *.nupkg   → nuget.org (Trusted Publishing via NuGet/login and the NUGET_USER secret, --skip-duplicate)
 dotnet nuget push *.snupkg  → nuget.org symbols (continue-on-error)
 softprops/action-gh-release → GitHub Release with CHANGELOG.md as body
 ```
